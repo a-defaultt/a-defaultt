@@ -1,83 +1,103 @@
 # Ahmed Slaimia
 
-**Security Operations Specialist** based in Tunis, Tunisia. I also run [DefendGrid](https://defendgrid.org/).
+**Security Operations Specialist** · Tunis, Tunisia · [LinkedIn](https://www.linkedin.com/in/ahmed-slaimia) · [CyberDefenders](https://cyberdefenders.org/p/ahmedS)
 
-I build and operate a self-hosted security operations center. My work starts with the logs an endpoint or network sensor produces and follows them through detection, investigation and recovery.
+I build and run a self-hosted security operations center. I write detection rules, investigate endpoint and network alerts, and test whether automated responses reach the right machines.
 
-Two questions guide my work. Can an analyst tell why an alert fired? If I change the rule to cut noise, will it still catch the behavior that matters?
+I also run [DefendGrid](https://defendgrid.org/), where I built a React and TypeScript site with a downtime cost calculator and prototyped an infrastructure dashboard using simulated metrics.
 
-## Two projects that work together
+## How I connect threat intelligence to Wazuh
 
-### [Sentinel](https://github.com/a-defaultt/Sentinel) — Wazuh alert enrichment and response
+When an IP address in a low-severity alert appears on a threat feed, I want to know. I built two projects that work together to flag those events.
 
-Sentinel is my independent Python project for Wazuh. It has no connection to Microsoft Sentinel. It groups repeated alerts, checks IP addresses and file hashes against threat intelligence, and produces investigation reports.
+**[GridPulse](https://github.com/a-defaultt/GridPulse)** combines threat feeds with data from NVD and CISA’s Known Exploited Vulnerabilities catalog. It groups duplicates, ranks reports and publishes indicators. Its [tests](https://github.com/a-defaultt/GridPulse/tree/master/tests) cover feed synchronization and backup delivery when email fails.
 
-In audit mode, analysts can review what the system would do before enabling automatic response. The [response tests](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_response_soar.py) cover safeguards such as protected addresses and hourly action limits.
+**[Sentinel](https://github.com/a-defaultt/Sentinel)** checks Wazuh events against that feed and [flags matches](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_google_sheets_iocs.py) regardless of severity. It groups repeated alerts, checks IP addresses and file hashes, and prepares investigation reports. I wrote Sentinel in Python for Wazuh. It’s independent of Microsoft Sentinel.
 
-### [GridPulse](https://github.com/a-defaultt/GridPulse) — Threat intelligence for investigations
+Analysts can preview actions in audit mode. I also wrote a [regression test](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_response_soar.py) for a misleading success signal. If Wazuh returns HTTP 200 but dispatches a command to zero agents, Sentinel treats the action as failed.
 
-GridPulse collects advisories and indicators from sources including NVD and CISA’s Known Exploited Vulnerabilities catalog. It groups duplicates, scores items and publishes a feed. Sentinel checks incoming alerts against that feed so a matching indicator can bring a low-severity event to an analyst’s attention.
+## More public projects
 
-The [GridPulse tests](https://github.com/a-defaultt/GridPulse/tree/master/tests) cover delivery, synchronization and failover. The [Sentinel matching tests](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_google_sheets_iocs.py) cover the receiving side.
+| Repository | My contribution |
+| --- | --- |
+| [GridBackup](https://github.com/a-defaultt/GridBackup) | Automated local and remote Restic backups and turned a bare-metal recovery drill into a [step-by-step restore guide](https://github.com/a-defaultt/GridBackup/blob/main/HOWTO.md). |
+| [gridwatch](https://github.com/a-defaultt/gridwatch) | Built a Python and InfluxDB monitor for local and remote servers. Its Grafana dashboard shows resource use, service status and container restarts. |
+| [fail2ban-ui-hardened](https://github.com/a-defaultt/fail2ban-ui-hardened) | Added local authentication, login lockouts, cookie isolation and HTTP security headers to my fork of Swissmakers’ Fail2Ban UI. |
+| [gridscan](https://github.com/a-defaultt/gridscan) | Built a self-hosted tool for comparing findings across repeated security assessments of authorized assets. |
+| [GridReport-lite](https://github.com/a-defaultt/GridReport-lite) | Created a CLI that turns a website’s colors and logo into a reusable PDF theme for Markdown reports. |
+| [win11-ssd-installer](https://github.com/a-defaultt/win11-ssd-installer) | Used [QEMU/KVM on Linux](https://github.com/a-defaultt/win11-ssd-installer/blob/master/HOWTO.md) to automate offline Windows 11 installation on an external SSD that boots on physical hardware. |
 
-## Other public projects
+## Private projects and research
+
+These summaries cover my contributions to production systems, research and prototypes. The code, configurations and operational data stay private.
+
+<details open>
+<summary><strong>Security operations and incident response</strong></summary>
 
 | Project | What I worked on |
 | --- | --- |
-| [fail2ban-ui-hardened](https://github.com/a-defaultt/fail2ban-ui-hardened) | A fork of swissmakers/fail2ban-ui with local authentication, login lockouts and additional HTTP security controls. |
-| [GridBackup](https://github.com/a-defaultt/GridBackup) | Automated Restic backups and a recovery runbook for restoring a server from scratch. |
-| [gridwatch](https://github.com/a-defaultt/gridwatch) | Local and remote server monitoring with Python, InfluxDB and Grafana. |
-| [GridReport-lite](https://github.com/a-defaultt/GridReport-lite) | A command-line tool that turns Markdown reports into branded PDFs. |
-| [gridscan](https://github.com/a-defaultt/gridscan) | A self-hosted tool for tracking findings across repeat assessments of authorized assets. |
-| [win11-ssd-installer](https://github.com/a-defaultt/win11-ssd-installer) | Automated Windows 11 installation on an external SSD from Linux using QEMU/KVM. |
-
-## Selected work in production and research
-
-These are projects I built or contributed to in private environments. I describe the engineering work here and keep the code, operational data and configurations private.
-
-### Detection and incident response
-
-| Project | What I worked on |
-| --- | --- |
-| **SOC integration and case management** | Connected endpoint and network events to Wazuh, routed alerts with Shuffle and tracked investigations in DFIR-IRIS. Added checks to detect interruptions in alert delivery and case processing. |
-| **Detection regression testing** | Tuned Wazuh and Rustinel rules against routine endpoint activity. One release passed 386 log tests, including checks that suspicious PowerShell activity still triggered alerts. |
-| **OpenCTI integration** | Distributed indicators to Wazuh and Suricata and sent sightings back to OpenCTI so analysts could see where an indicator appeared. |
-| **Endpoint investigation and containment** | Built Velociraptor workflows for evidence collection, isolation and recovery. Added recurring checks for endpoints that were offline during an initial investigation. |
-
-### Threat intelligence and local AI
-
-| Project | What I worked on |
-| --- | --- |
-| **GridRadar** | Matched software and supply-chain advisories against an inventory of deployed products and versions so the team could prioritize relevant updates. |
-| **Brandwatch** | Built a fake-storefront detection tool using certificate transparency, lookalike domains and browser evidence. Added checks for legitimate resellers that use the same product images. |
-| **ShopyPulse** | Combined vulnerability advisories and security news in a digest, grouping duplicates and categorizing items with a local model. |
-| **Local AI triage benchmark** | Compared local models with and without retrieval of previous cases. The 155-case evaluation included historical and synthetic examples. I measured missed escalations, classification accuracy and response time. |
-| **SOC investigation assistant** | Connected a Slack assistant to a restricted set of read-only investigation tools so analysts could collect alert context and compare similar cases. |
-
-<details>
-<summary><strong>Endpoint, infrastructure and business automation</strong></summary>
-
-| Project | What I worked on |
-| --- | --- |
-| **Windows fleet enrollment** | Automated Windows 11 imaging, security agent installation and post-installation checks. This work covers fleet deployment beyond the public external SSD installer. |
-| **Vulnerability-driven patching** | Linked critical vulnerability alerts to Tactical RMM patch workflows alongside routine software updates. |
-| **Remote access and failover** | Set up Tailscale and self-hosted Headscale access paths and worked on failover between exit nodes. |
-| **Service monitoring and recovery** | Used Zabbix and Apache HertzBeat to track availability. Worked on ShopyBackup, Restic recovery procedures and Proxmox backups. |
-| **Web migration and hardening** | Helped migrate a production site from WordPress to Next.js, reviewed access controls and hardened the reverse proxy. |
-| **Attendance reporting** | Built an offline reporting app and a scheduled Python service for ZKTeco terminals. Cross-checked both tools against the same day’s records to validate the results. |
+| **SOC integration and case management** | Connected Wazuh alerts, Shuffle workflows and DFIR-IRIS investigations. Added checks for gaps in alert delivery and case processing. |
+| **Detection regression testing** | Tuned Wazuh and Rustinel rules against routine activity. One release passed **386 log tests**, including checks that suspicious PowerShell activity still triggered alerts. |
+| **Endpoint investigation and containment** | Built Velociraptor workflows for evidence collection, isolation and recovery, with follow-up checks for machines that were offline during the investigation. |
+| **OpenCTI integration** | Sent indicators to Wazuh and Suricata, then returned sightings to OpenCTI so analysts could trace where each indicator appeared. |
 
 </details>
 
 <details>
-<summary><strong>Private projects in development</strong></summary>
+<summary><strong>Threat intelligence and security reviews</strong> · GridRadar, OSINT-V4 and GridAudit</summary>
 
-- **GridReport** — A structured reporting platform with a compiler, runtime and SDK. [GridReport-lite](https://github.com/a-defaultt/GridReport-lite) is the public Markdown-to-PDF tool.
-- **CyberIntel Pipeline** — A security news digest that uses language models to extract key facts from articles.
-- **GridAudit** — A project for coordinating security reviews and independently checking reported findings.
-- **Bug Bounty Framework** — A tool for organizing authorized research, tracking program scope and requiring human review of findings.
+| Project | What I worked on |
+| --- | --- |
+| **GridRadar** | Matched advisories to deployed software versions, sent prioritized alerts to Wazuh and generated incident reports. Added replay tests using historical advisories to catch missed matches. |
+| **Brandwatch** | Combined certificate transparency records, lookalike domains and browser evidence to identify fake storefronts. Checked for legitimate resellers that share product images. |
+| **ShopyPulse** | Built a digest that groups duplicate vulnerability advisories and security news, then uses a local model to categorize each item. |
+| **CyberIntel Pipeline** | Built background workers to collect and score security news and CVE feeds. One model extracts incident facts and a second turns them into Markdown briefings. |
+| **OSINT-V4** | Developed a passive security assessment and reporting tool for DefendGrid that organizes public information into findings for review. |
+| **GridAudit** | Prototyped a workflow that assigns parts of a security review to multiple agents and sends their findings through an independent verification step. |
+| **Bug Bounty Framework** | Built a Python tool that tracks program scope, records triage decisions and requires human review of findings. |
 
 </details>
 
-## Connect
+<details>
+<summary><strong>AI and developer tools</strong> · Local models, Codex, Claude Code, tmux and GridReport</summary>
+
+| Project | What I worked on |
+| --- | --- |
+| **Local AI triage benchmark** | Compared local models with and without access to similar past cases. Across **155 historical and synthetic cases**, I measured missed escalations, classification accuracy and response time. |
+| **SOC investigation assistant** | Connected a Slack assistant to read-only investigation tools so analysts could gather alert context and compare related cases in one place. |
+| **Codex Skills** | Built a read-only session monitor that displays the current model, context usage and rate limits in the tmux status bar. |
+| **Claude Code Skills** | Packaged code review and task delegation workflows with an installer that merges settings and preserves existing hooks. |
+| **tmux-front-door** | Built a Go terminal interface to switch, save and restore tmux sessions. Added automated tests and a fallback when the latest saved session is missing. |
+| **GridReport** | I’m building a report compiler and runtime with validation, caching and regression tests for consistent PDF output. |
+
+</details>
+
+<details>
+<summary><strong>Infrastructure and recovery</strong> · Endpoint deployment, patching, network monitoring and failover</summary>
+
+| Project | What I worked on |
+| --- | --- |
+| **Windows fleet enrollment** | Automated Windows 11 imaging, security agent installation and post-installation checks so deployment issues surface during enrollment. |
+| **Vulnerability-driven patching** | Connected critical vulnerability alerts to Tactical RMM patch workflows so urgent fixes could be handled alongside scheduled updates. |
+| **Remote access and failover** | Set up Tailscale and self-hosted Headscale for remote access and worked on failover between exit nodes. |
+| **Service monitoring and recovery** | Monitored availability with Zabbix and Apache HertzBeat. Worked on ShopyBackup, Restic restore procedures and Proxmox backups. |
+| **Speedtest** | Wrote a Python monitor that records upload speed, download speed and latency at 15-minute intervals, then summarizes a day of CSV measurements. |
+| **Web migration and hardening** | Helped move a production site from WordPress to Next.js, reviewed access permissions and hardened the reverse proxy. |
+
+</details>
+
+<details>
+<summary><strong>Personal experiments and business automation</strong> · Search, research, trading and attendance</summary>
+
+| Project | What I worked on |
+| --- | --- |
+| **GEO-AIO** | Built a Streamlit prototype that measures brand mentions in the top ten DuckDuckGo results and shows the sources behind each score. |
+| **Startup Agent** | Built a Discord bot that summarizes and rates startup ideas from Reddit, skips posts it has seen and drafts a plan on request. |
+| **Trader Bot** | Prototyped a Python trading bot with separate modules for market data, technical indicators, AI analysis, order execution and Discord alerts. |
+| **Attendance reporting** | Built an offline app and a scheduled Python service for ZKTeco terminals. Verified both by comparing their reports for the same day. |
+
+</details>
+
+---
 
 [LinkedIn](https://www.linkedin.com/in/ahmed-slaimia) · [DefendGrid](https://defendgrid.org/) · [CyberDefenders](https://cyberdefenders.org/p/ahmedS) · [All links](https://linktr.ee/ahmed.s)
