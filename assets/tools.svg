@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 68" width="1000" height="68" role="img" aria-labelledby="title desc">
+<title id="title">Tools I use</title>
+<desc id="desc">Python, PowerShell, Linux, Docker, Wazuh and Velociraptor.</desc>
+<rect width="1000" height="68" rx="9" fill="#101215"/>
+<g font-family="'SFMono-Regular','DejaVu Sans Mono','Liberation Mono',monospace">
+<g transform="translate(25 21) scale(0.82)" fill="none" stroke="#ffb343" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"><path d="m10 7-9 9 9 9m12-18 9 9-9 9M19 3l-6 26"/></g>
+<text x="62" y="41" font-size="20" fill="#eef0f4">Python</text>
+<g transform="translate(170 21) scale(0.82)" fill="none" stroke="#ffb343" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4-6 24h25l6-24zM13 10l6 6-9 6m7 0h5"/></g>
+<text x="207" y="41" font-size="20" fill="#eef0f4">PowerShell</text>
+<g transform="translate(362 21) scale(0.82)" fill="none" stroke="#ffb343" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="29" height="24" rx="4"/><path d="m8 11 5 5-5 5m9 0h7"/></g>
+<text x="399" y="41" font-size="20" fill="#eef0f4">Linux</text>
+<g transform="translate(495 21) scale(0.82)" fill="none" stroke="#ffb343" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="28" height="9" rx="2"/><rect x="2" y="18" width="28" height="9" rx="2"/><path d="M7 9.5h1m-1 13h1m9-13h8m-8 13h8"/></g>
+<text x="532" y="41" font-size="20" fill="#eef0f4">Docker</text>
+<g transform="translate(645 21) scale(0.82)" fill="none" stroke="#ffb343" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 16 2l14 5v9c0 8-8 13-14 16C10 29 2 24 2 16z"/><path d="m9 12 3 9 4-6 4 6 3-9"/></g>
+<text x="682" y="41" font-size="20" fill="#eef0f4">Wazuh</text>
+<g transform="translate(780 21) scale(0.82)" fill="none" stroke="#ffb343" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="m10 17 5 5 9-12M16 1v5m0 20v5M1 16h5m20 0h5"/></g>
+<text x="817" y="41" font-size="20" fill="#eef0f4">Velociraptor</text>
+</g>
+</svg>

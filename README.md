@@ -1,50 +1,66 @@
-# Ahmed Slaimia
+# ![Ahmed Slaimia — Security Operations Specialist](assets/oscilloscope.svg)
 
-**Security Operations Specialist** · Tunis, Tunisia · [LinkedIn](https://www.linkedin.com/in/ahmed-slaimia) · [CyberDefenders](https://cyberdefenders.org/p/ahmedS)
+Tunis, Tunisia · [LinkedIn](https://www.linkedin.com/in/ahmed-slaimia) · [DefendGrid](https://defendgrid.org/) · [CyberDefenders](https://cyberdefenders.org/p/ahmedS)
 
-I build and run a self-hosted security operations center. I write detection rules, investigate endpoint and network alerts, and test whether automated responses reach the right machines.
+I build and run a self-hosted security operations center. I write detection rules, investigate alerts and check whether automated responses reach the right machines.
 
-I also run [DefendGrid](https://defendgrid.org/), where I built a React and TypeScript site with a downtime cost calculator and prototyped an infrastructure dashboard using simulated metrics.
+**[Explore 13 security engineering case studies](https://github.com/a-defaultt/Security-Engineering-Portfolio)** · [Architecture and data flows](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/11-component-integration) · [Offline lab](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/lab)
 
-## How I connect threat intelligence to Wazuh
+## From a Wazuh alert to an investigation
 
-When an IP address in a low-severity alert appears on a threat feed, I want to know. I built two projects that work together to flag those events.
+A low-severity alert can contain an IP address that just appeared on a threat feed. I built [GridPulse](https://github.com/a-defaultt/GridPulse) to publish those indicators and [Sentinel](https://github.com/a-defaultt/Sentinel) to [flag matches at any severity](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_google_sheets_iocs.py).
 
-**[GridPulse](https://github.com/a-defaultt/GridPulse)** combines threat feeds with data from NVD and CISA’s Known Exploited Vulnerabilities catalog. It groups duplicates, ranks reports and publishes indicators. Its [tests](https://github.com/a-defaultt/GridPulse/tree/master/tests) cover feed synchronization and backup delivery when email fails.
+![GridPulse indicators and Wazuh alerts feed Sentinel. An analyst reviews the matches.](assets/alert-review.svg)
 
-**[Sentinel](https://github.com/a-defaultt/Sentinel)** checks Wazuh events against that feed and [flags matches](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_google_sheets_iocs.py) regardless of severity. It groups repeated alerts, checks IP addresses and file hashes, and prepares investigation reports. I wrote Sentinel in Python for Wazuh. It’s independent of Microsoft Sentinel.
+## Selected work
 
-Analysts can preview actions in audit mode. I also wrote a [regression test](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_response_soar.py) for a misleading success signal. If Wazuh returns HTTP 200 but dispatches a command to zero agents, Sentinel treats the action as failed.
+| Project | What I built |
+| --- | --- |
+| [Security Engineering Portfolio](https://github.com/a-defaultt/Security-Engineering-Portfolio) | Architecture diagrams, design decisions and tests across 13 case studies. |
+| [Sentinel](https://github.com/a-defaultt/Sentinel) | Groups repeated alerts and checks whether Wazuh sent a response command to any agents. |
+| [GridPulse](https://github.com/a-defaultt/GridPulse) | Combines threat feeds and vendor advisories into a deduplicated indicator feed and email briefings. |
+| [gridscan](https://github.com/a-defaultt/gridscan) | Tracks new, resolved and recurring findings across authorized assessments. |
+| [GridBackup](https://github.com/a-defaultt/GridBackup) | Automates Restic backups and documents a [bare-metal recovery drill](https://github.com/a-defaultt/GridBackup/blob/main/HOWTO.md). |
+| [gridwatch](https://github.com/a-defaultt/gridwatch) | Shows server health, service status and container restarts in Grafana. |
 
-## More public projects
+## Three questions I investigated
+
+- **[The API returned 200. Did the command reach anyone?](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/04-soar-automation)** My [regression test](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_response_soar.py#L107-L110) checks that Sentinel records a failure when Wazuh reports zero recipients.
+- **[Should a model close a case?](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/06-local-ai-triage)** I compared five configurations on 155 cases. In the pilot, the model suggests a verdict. An analyst decides whether to close the case.
+- **[Is a domain auction a fake shop?](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/09-storefront-detection)** A brand name and a low price looked convincing until I checked what was for sale.
+
+![Tools I use include Python, PowerShell, Linux, Docker, Wazuh and Velociraptor.](assets/tools.svg)
+
+## More projects
+
+<details>
+<summary><strong>Other public projects and contributions</strong></summary>
+
+I run [DefendGrid](https://defendgrid.org/), where I built a React and TypeScript site with a downtime cost calculator and prototyped an infrastructure dashboard using simulated metrics.
 
 | Repository | My contribution |
 | --- | --- |
-| [GridBackup](https://github.com/a-defaultt/GridBackup) | Automated local and remote Restic backups and turned a bare-metal recovery drill into a [step-by-step restore guide](https://github.com/a-defaultt/GridBackup/blob/main/HOWTO.md). |
-| [gridwatch](https://github.com/a-defaultt/gridwatch) | Built a Python and InfluxDB monitor for local and remote servers. Its Grafana dashboard shows resource use, service status and container restarts. |
 | [fail2ban-ui-hardened](https://github.com/a-defaultt/fail2ban-ui-hardened) | Added local authentication, login lockouts, cookie isolation and HTTP security headers to my fork of Swissmakers’ Fail2Ban UI. |
-| [gridscan](https://github.com/a-defaultt/gridscan) | Built a self-hosted tool for comparing findings across repeated security assessments of authorized assets. |
 | [GridReport-lite](https://github.com/a-defaultt/GridReport-lite) | Created a CLI that turns a website’s colors and logo into a reusable PDF theme for Markdown reports. |
 | [win11-ssd-installer](https://github.com/a-defaultt/win11-ssd-installer) | Used [QEMU/KVM on Linux](https://github.com/a-defaultt/win11-ssd-installer/blob/master/HOWTO.md) to automate offline Windows 11 installation on an external SSD that boots on physical hardware. |
+| [GridPulse tests](https://github.com/a-defaultt/GridPulse/tree/master/tests) | Checked feed synchronization and backup delivery when email fails. |
 
-## Private projects and research
+</details>
 
-These summaries cover my contributions to production systems, research and prototypes. The code, configurations and operational data stay private.
-
-<details open>
+<details>
 <summary><strong>Security operations and incident response</strong></summary>
 
 | Project | What I worked on |
 | --- | --- |
 | **SOC integration and case management** | Connected Wazuh alerts, Shuffle workflows and DFIR-IRIS investigations. Added checks for gaps in alert delivery and case processing. |
 | **Detection regression testing** | Tuned Wazuh and Rustinel rules against routine activity. One release passed **386 log tests**, including checks that suspicious PowerShell activity still triggered alerts. |
-| **Endpoint investigation and containment** | Built Velociraptor workflows for evidence collection, isolation and recovery, with follow-up checks for machines that were offline during the investigation. |
+| **Endpoint investigation and containment** | Built Velociraptor workflows for evidence collection and recovery, including follow-up checks for offline machines. Automated isolation still needs end-to-end verification. |
 | **OpenCTI integration** | Sent indicators to Wazuh and Suricata, then returned sightings to OpenCTI so analysts could trace where each indicator appeared. |
 
 </details>
 
 <details>
-<summary><strong>Threat intelligence and security reviews</strong> · GridRadar, OSINT-V4 and GridAudit</summary>
+<summary><strong>Threat intelligence and security reviews</strong></summary>
 
 | Project | What I worked on |
 | --- | --- |
@@ -59,12 +75,12 @@ These summaries cover my contributions to production systems, research and proto
 </details>
 
 <details>
-<summary><strong>AI and developer tools</strong> · Local models, Codex, Claude Code, tmux and GridReport</summary>
+<summary><strong>AI and developer tools</strong></summary>
 
 | Project | What I worked on |
 | --- | --- |
 | **Local AI triage benchmark** | Compared local models with and without access to similar past cases. Across **155 historical and synthetic cases**, I measured missed escalations, classification accuracy and response time. |
-| **SOC investigation assistant** | Connected a Slack assistant to read-only investigation tools so analysts could gather alert context and compare related cases in one place. |
+| **SOC investigation assistant** | Connected an investigation assistant to read-only tools. It gathers alert context and compares related cases. Analysts decide whether to act. |
 | **Codex Skills** | Built a read-only session monitor that displays the current model, context usage and rate limits in the tmux status bar. |
 | **Claude Code Skills** | Packaged code review and task delegation workflows with an installer that merges settings and preserves existing hooks. |
 | **tmux-front-door** | Built a Go terminal interface to switch, save and restore tmux sessions. Added automated tests and a fallback when the latest saved session is missing. |
@@ -73,7 +89,7 @@ These summaries cover my contributions to production systems, research and proto
 </details>
 
 <details>
-<summary><strong>Infrastructure and recovery</strong> · Endpoint deployment, patching, network monitoring and failover</summary>
+<summary><strong>Infrastructure and recovery</strong></summary>
 
 | Project | What I worked on |
 | --- | --- |
@@ -87,7 +103,7 @@ These summaries cover my contributions to production systems, research and proto
 </details>
 
 <details>
-<summary><strong>Personal experiments and business automation</strong> · Search, research, trading and attendance</summary>
+<summary><strong>Personal experiments and business automation</strong></summary>
 
 | Project | What I worked on |
 | --- | --- |
