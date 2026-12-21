@@ -2,15 +2,19 @@
 
 Tunis, Tunisia · [LinkedIn](https://www.linkedin.com/in/ahmed-slaimia) · [DefendGrid](https://defendgrid.org/) · [CyberDefenders](https://cyberdefenders.org/p/ahmedS)
 
-I build and run a self-hosted security operations center. I write detection rules, investigate alerts and check whether automated responses reach the right machines.
+I build and run a self-hosted security operations center. I write detection rules, investigate alerts and check whether a response reached the right machine.
 
-**[Explore 13 security engineering case studies](https://github.com/a-defaultt/Security-Engineering-Portfolio)** · [Architecture and data flows](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/11-component-integration) · [Offline lab](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/lab)
+**[13 security engineering case studies](https://github.com/a-defaultt/Security-Engineering-Portfolio)** · [Full architecture](https://github.com/a-defaultt/Security-Engineering-Portfolio/blob/main/ARCHITECTURE.md) · [Offline lab](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/lab)
 
-## From a Wazuh alert to an investigation
+[![Endpoint and network observations feed Wazuh. OpenCTI shares indicators and receives sightings. Shuffle routes selected alerts to DFIR-IRIS for analyst review.](assets/security-operations.svg)](https://github.com/a-defaultt/Security-Engineering-Portfolio/blob/main/ARCHITECTURE.md)
 
-A low-severity alert can contain an IP address that just appeared on a threat feed. I built [GridPulse](https://github.com/a-defaultt/GridPulse) to publish those indicators and [Sentinel](https://github.com/a-defaultt/Sentinel) to [flag matches at any severity](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_google_sheets_iocs.py).
+This is a simplified view of my work across projects. [Follow one alert](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/11-component-integration) or [see what each component covers](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/12-scope-and-coverage).
 
-![GridPulse indicators and Wazuh alerts feed Sentinel. An analyst reviews the matches.](assets/alert-review.svg)
+## Three questions I investigated
+
+- **[The API returned 200. Did the command reach anyone?](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/04-soar-automation)** My [regression test](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_response_soar.py#L107-L110) checks that Sentinel records a failure when Wazuh reports zero recipients.
+- **[Should a model close a case?](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/06-local-ai-triage)** I tested five configurations on 155 cases. The pilot suggests a verdict and leaves closure to the analyst.
+- **[Is a domain auction a fake shop?](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/09-storefront-detection)** A brand name and a low price looked convincing until I checked what was for sale.
 
 ## Selected work
 
@@ -23,11 +27,14 @@ A low-severity alert can contain an IP address that just appeared on a threat fe
 | [GridBackup](https://github.com/a-defaultt/GridBackup) | Automates Restic backups and documents a [bare-metal recovery drill](https://github.com/a-defaultt/GridBackup/blob/main/HOWTO.md). |
 | [gridwatch](https://github.com/a-defaultt/gridwatch) | Shows server health, service status and container restarts in Grafana. |
 
-## Three questions I investigated
+<details>
+<summary><strong>How GridPulse and Sentinel work together</strong></summary>
 
-- **[The API returned 200. Did the command reach anyone?](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/04-soar-automation)** My [regression test](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_response_soar.py#L107-L110) checks that Sentinel records a failure when Wazuh reports zero recipients.
-- **[Should a model close a case?](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/06-local-ai-triage)** I compared five configurations on 155 cases. In the pilot, the model suggests a verdict. An analyst decides whether to close the case.
-- **[Is a domain auction a fake shop?](https://github.com/a-defaultt/Security-Engineering-Portfolio/tree/main/09-storefront-detection)** A brand name and a low price looked convincing until I checked what was for sale.
+A low-severity alert can contain an IP address that just appeared on a threat feed. I built [GridPulse](https://github.com/a-defaultt/GridPulse) to publish those indicators and [Sentinel](https://github.com/a-defaultt/Sentinel) to [flag matches at any severity](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_google_sheets_iocs.py).
+
+![GridPulse indicators and Wazuh alerts feed Sentinel. An analyst reviews the matches.](assets/alert-review.svg)
+
+</details>
 
 ![Tools I use include Python, PowerShell, Linux, Docker, Wazuh and Velociraptor.](assets/tools.svg)
 
